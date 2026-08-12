@@ -1,0 +1,6 @@
+Flask
+Flask-SQLAlchemy
+cryptography
+python-dotenv
+Werkzeug
+gunicorn

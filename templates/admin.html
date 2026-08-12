@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>SecureVault Admin</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            background:
+                #080b14;
+
+            color: white;
+
+            padding: 40px;
+        }
+
+
+        .container {
+
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+
+        .card {
+
+            background:
+                #111827;
+
+            border:
+                1px solid #263044;
+
+            border-radius:
+                18px;
+
+            padding:
+                30px;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        h1 {
+
+            margin-bottom:
+                10px;
+        }
+
+
+        h2 {
+
+            margin-bottom:
+                20px;
+        }
+
+
+        .subtitle {
+
+            color:
+                #94a3b8;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-bottom: 15px;
+
+            background:
+                #080b14;
+
+            color: white;
+
+            border:
+                1px solid #334155;
+
+            border-radius:
+                10px;
+
+            outline: none;
+        }
+
+
+        input:focus {
+
+            border-color:
+                #6366f1;
+        }
+
+
+        button {
+
+            padding:
+                12px 18px;
+
+            border: none;
+
+            border-radius:
+                9px;
+
+            background:
+                #6366f1;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight:
+                600;
+        }
+
+
+        button:hover {
+
+            opacity:
+                0.9;
+        }
+
+
+        .logout {
+
+            background:
+                #dc2626;
+
+            float: right;
+        }
+
+
+        .hidden {
+
+            display: none;
+        }
+
+
+        .error {
+
+            color:
+                #f87171;
+
+            margin-top:
+                15px;
+        }
+
+
+        .success {
+
+            color:
+                #4ade80;
+
+            margin-top:
+                15px;
+        }
+
+
+        .user {
+
+            border:
+                1px solid #263044;
+
+            border-radius:
+                12px;
+
+            padding:
+                18px;
+
+            margin-top:
+                15px;
+
+            background:
+                #0b1120;
+        }
+
+
+        .user-header {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+        }
+
+
+        .user-info strong {
+
+            display:
+                block;
+
+            font-size:
+                18px;
+        }
+
+
+        .user-info small {
+
+            display:
+                block;
+
+            color:
+                #94a3b8;
+
+            margin-top:
+                5px;
+        }
+
+
+        .vault {
+
+            margin-top:
+                18px;
+
+            padding:
+                18px;
+
+            background:
+                #080b14;
+
+            border-radius:
+                10px;
+        }
+
+
+        .password-item {
+
+            padding:
+                15px 0;
+
+            border-bottom:
+                1px solid #263044;
+        }
+
+
+        .password-item:last-child {
+
+            border-bottom:
+                none;
+        }
+
+
+        .password-item strong {
+
+            color:
+                #a5b4fc;
+        }
+
+
+        .password-value {
+
+            margin-top:
+                7px;
+
+            font-family:
+                monospace;
+
+            color:
+                #22c55e;
+
+            word-break:
+                break-all;
+        }
+
+
+        .topbar {
+
+            overflow:
+                hidden;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        .admin-title {
+
+            float:
+                left;
+        }
+
+
+        @media(max-width: 700px) {
+
+            body {
+
+                padding:
+                    20px;
+            }
+
+
+            .user-header {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+            }
+
+
+            .user-header button {
+
+                width:
+                    100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- ==============================================
+         ADMIN LOGIN
+    =============================================== -->
+
+    <div
+        id="loginCard"
+        class="card">
+
+        <h1>
+            🔐 Admin Login
+        </h1>
+
+        <p class="subtitle">
+            SecureVault administrator access
+        </p>
+
+
+        <input
+            type="text"
+            id="adminUsername"
+            placeholder="Admin username">
+
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Admin password">
+
+
+        <button
+            onclick="adminLogin()">
+
+            Login
+
+        </button>
+
+
+        <div
+            id="loginMessage">
+        </div>
+
+    </div>
+
+
+
+    <!-- ==============================================
+         ADMIN DASHBOARD
+    =============================================== -->
+
+    <div
+        id="dashboard"
+        class="hidden">
+
+
+        <div class="card topbar">
+
+            <button
+                class="logout"
+                onclick="adminLogout()">
+
+                Logout
+
+            </button>
+
+
+            <div class="admin-title">
+
+                <h1>
+                    🛡️ Admin Dashboard
+                </h1>
+
+                <p class="subtitle">
+                    SecureVault user management
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <h2>
+                👥 Registered Users
+            </h2>
+
+
+            <div id="users">
+
+                Loading users...
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+// ======================================================
+// ADMIN LOGIN
+// ======================================================
+
+async function adminLogin() {
+
+
+    const username =
+        document
+            .getElementById(
+                "adminUsername"
+            )
+            .value
+            .trim();
+
+
+    const password =
+        document
+            .getElementById(
+                "adminPassword"
+            )
+            .value;
+
+
+    const message =
+        document.getElementById(
+            "loginMessage"
+        );
+
+
+    if (!username || !password) {
+
+        message.textContent =
+            "Enter username and password.";
+
+        message.className =
+            "error";
+
+        return;
+    }
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/admin-login",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            username:
+                                username,
+
+                            password:
+                                password
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (data.success) {
+
+
+            document
+                .getElementById(
+                    "loginCard"
+                )
+                .classList
+                .add("hidden");
+
+
+            document
+                .getElementById(
+                    "dashboard"
+                )
+                .classList
+                .remove("hidden");
+
+
+            loadUsers();
+
+
+        } else {
+
+
+            message.textContent =
+                data.message;
+
+            message.className =
+                "error";
+
+        }
+
+
+    } catch (error) {
+
+
+        console.error(error);
+
+
+        message.textContent =
+            "Server connection failed.";
+
+        message.className =
+            "error";
+
+    }
+
+}
+
+
+
+// ======================================================
+// LOAD USERS
+// ======================================================
+
+async function loadUsers() {
+
+
+    const container =
+        document.getElementById(
+            "users"
+        );
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/admin/users"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            container.innerHTML =
+                `<p class="error">
+                    ${escapeHtml(
+                        data.message
+                    )}
+                </p>`;
+
+            return;
+        }
+
+
+        if (data.users.length === 0) {
+
+            container.innerHTML =
+                "<p>No users registered yet.</p>";
+
+            return;
+        }
+
+
+        container.innerHTML =
+            "";
+
+
+        data.users.forEach(
+            user => {
+
+
+                const userCard =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                userCard.className =
+                    "user";
+
+
+                userCard.innerHTML = `
+
+                    <div class="user-header">
+
+                        <div class="user-info">
+
+                            <strong>
+                                👤 ${escapeHtml(
+                                    user.username
+                                )}
+                            </strong>
+
+                            <small>
+                                ${escapeHtml(
+                                    user.email
+                                )}
+                            </small>
+
+                            <small>
+                                🔑
+                                ${user.password_count}
+                                saved passwords
+                            </small>
+
+                        </div>
+
+
+                        <button
+                            onclick="viewVault(
+                                ${user.id}
+                            )">
+
+                            View Vault
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="vault-${user.id}"
+                        class="vault hidden">
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(
+                    userCard
+                );
+
+            }
+        );
+
+
+    } catch (error) {
+
+
+        console.error(error);
+
+
+        container.innerHTML =
+            `<p class="error">
+                Failed to load users.
+            </p>`;
+
+    }
+
+}
+
+
+
+// ======================================================
+// VIEW USER VAULT
+// ======================================================
+
+async function viewVault(userId) {
+
+
+    const vault =
+        document.getElementById(
+            "vault-" + userId
+        );
+
+
+    vault.classList.remove(
+        "hidden"
+    );
+
+
+    vault.innerHTML =
+        "Loading vault...";
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                `/admin/user/${userId}/passwords`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            vault.innerHTML =
+                `<p class="error">
+                    ${escapeHtml(
+                        data.message
+                    )}
+                </p>`;
+
+            return;
+        }
+
+
+        if (
+            data.passwords.length === 0
+        ) {
+
+            vault.innerHTML =
+                "<p>No saved passwords.</p>";
+
+            return;
+        }
+
+
+        vault.innerHTML = `
+
+            <h3>
+                🔐 ${escapeHtml(
+                    data.username
+                )}'s Vault
+            </h3>
+
+            <br>
+
+        `;
+
+
+        data.passwords.forEach(
+            item => {
+
+
+                const passwordItem =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                passwordItem.className =
+                    "password-item";
+
+
+                passwordItem.innerHTML = `
+
+                    <strong>
+                        🌐 ${escapeHtml(
+                            item.website
+                        )}
+                    </strong>
+
+                    <div>
+                        Account:
+                        ${escapeHtml(
+                            item.account
+                        )}
+                    </div>
+
+                    <div class="password-value">
+                        Password:
+                        ${escapeHtml(
+                            item.password
+                        )}
+                    </div>
+
+                    <small>
+                        Created:
+                        ${escapeHtml(
+                            item.created_at
+                        )}
+                    </small>
+
+                `;
+
+
+                vault.appendChild(
+                    passwordItem
+                );
+
+            }
+        );
+
+
+    } catch (error) {
+
+
+        console.error(error);
+
+
+        vault.innerHTML =
+            `<p class="error">
+                Failed to load vault.
+            </p>`;
+
+    }
+
+}
+
+
+
+// ======================================================
+// ADMIN LOGOUT
+// ======================================================
+
+async function adminLogout() {
+
+
+    try {
+
+        await fetch(
+            "/admin/logout"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+
+    window.location.reload();
+
+}
+
+
+
+// ======================================================
+// HTML ESCAPE
+// ======================================================
+
+function escapeHtml(text) {
+
+    return String(text)
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

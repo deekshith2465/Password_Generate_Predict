@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>SecureVault</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     AUTH PAGE
+===================================================== -->
+
+<div
+    class="auth-page"
+    id="authPage">
+
+
+    <!-- =================================================
+         LEFT INFORMATION
+    ================================================== -->
+
+    <section class="auth-info">
+
+        <div>
+
+            <div class="logo">
+                🔐 SecureVault
+            </div>
+
+        </div>
+
+
+        <div class="info-content">
+
+            <div class="badge">
+                🔒 Secure Password Management
+            </div>
+
+
+            <h1>
+                Your passwords.<br>
+                <span>Your control.</span>
+            </h1>
+
+
+            <p>
+                Generate strong passwords, securely store
+                them and manage your digital credentials
+                from one protected vault.
+            </p>
+
+
+            <div class="features">
+
+                <div>
+
+                    <span>
+                        🛡️
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Encrypted Storage
+                        </strong>
+
+                        <small>
+                            Your saved passwords are encrypted.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        ⚡
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Strong Passwords
+                        </strong>
+
+                        <small>
+                            Generate secure passwords instantly.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        🔑
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Private Vault
+                        </strong>
+
+                        <small>
+                            Your vault is protected by your account.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 SecureVault
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         AUTH CONTAINER
+    ================================================== -->
+
+    <section class="auth-container">
+
+
+        <div class="auth-card-wrapper">
+
+
+            <div class="auth-card">
+
+
+                <!-- =================================================
+                     LOGIN FACE
+                ================================================== -->
+
+                <div class="auth-face login-face">
+
+
+                    <div class="mobile-logo">
+                        🔐 SecureVault
+                    </div>
+
+
+                    <h2>
+                        Welcome back
+                    </h2>
+
+
+                    <p class="subtitle">
+                        Login to access your secure vault.
+                    </p>
+
+
+                    <form id="loginForm">
+
+
+                        <div class="input-group">
+
+                            <label>
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                id="loginUsername"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>
+                                Password
+                            </label>
+
+
+                            <div class="password-input">
+
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required>
+
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    onclick="togglePassword(
+                                        'loginPassword',
+                                        this
+                                    )">
+
+                                    👁
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-btn">
+
+                            Login
+
+                        </button>
+
+
+                        <div
+                            id="loginMessage"
+                            class="message">
+                        </div>
+
+
+                    </form>
+
+
+                    <p class="switch-text">
+
+                        Don't have an account?
+
+                        <button
+                            type="button"
+                            onclick="flipToRegister()">
+
+                            Create account
+
+                        </button>
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     REGISTER FACE
+                ================================================== -->
+
+                <div class="auth-face register-face">
+
+
+                    <div class="mobile-logo">
+                        🔐 SecureVault
+                    </div>
+
+
+                    <h2>
+                        Create account
+                    </h2>
+
+
+                    <p class="subtitle">
+                        Create your secure password vault.
+                    </p>
+
+
+                    <form id="registerForm">
+
+
+                        <div class="input-group">
+
+                            <label>
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registerUsername"
+                                placeholder="Choose a username"
+                                autocomplete="username"
+                                required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>
+                                Password
+                            </label>
+
+
+                            <div class="password-input">
+
+                                <input
+                                    type="password"
+                                    id="registerPassword"
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    required>
+
+
+                                <button
+                                    type="button"
+                                    class="show-password"
+                                    onclick="togglePassword(
+                                        'registerPassword',
+                                        this
+                                    )">
+
+                                    👁
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD STRENGTH -->
+
+                        <div class="password-strength">
+
+
+                            <div class="strength-top">
+
+                                <span>
+                                    Password strength
+                                </span>
+
+                                <span
+                                    id="strengthText">
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="strength-bar">
+
+                                <div
+                                    class="strength-fill"
+                                    id="strengthFill">
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="strength-suggestions"
+                                id="strengthSuggestions">
+
+                                Enter a password to check its strength.
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- SUGGEST PASSWORD -->
+
+                        <button
+                            type="button"
+                            class="suggest-password-btn"
+                            onclick="suggestPassword()">
+
+                            ✨ Suggest Strong Password
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="primary-btn">
+
+                            Create Account
+
+                        </button>
+
+
+                        <div
+                            id="registerMessage"
+                            class="message">
+                        </div>
+
+
+                    </form>
+
+
+                    <p class="switch-text">
+
+                        Already have an account?
+
+                        <button
+                            type="button"
+                            onclick="flipToLogin()">
+
+                            Login
+
+                        </button>
+
+                    </p>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<div
+    class="dashboard"
+    id="dashboard">
+
+
+    <!-- =================================================
+         NAVBAR
+    ================================================== -->
+
+    <nav class="dashboard-nav">
+
+
+        <div class="dashboard-logo">
+
+            🔐 SecureVault
+
+        </div>
+
+
+        <div class="user-area">
+
+            <span id="welcomeUser">
+                👤 User
+            </span>
+
+
+            <button
+                class="logout-btn"
+                onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =================================================
+         DASHBOARD CONTENT
+    ================================================== -->
+
+    <main class="dashboard-content">
+
+
+        <div class="dashboard-heading">
+
+            <h1>
+                Password Vault
+            </h1>
+
+            <p>
+                Generate and securely store your passwords.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             GENERATOR CARD
+        ================================================== -->
+
+        <div class="vault-card">
+
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h2>
+                        ⚡ Password Generator
+                    </h2>
+
+                    <p>
+                        Create a strong password for your account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- WEBSITE / ACCOUNT / CUSTOM WORD -->
+
+            <div class="form-grid">
+
+
+                <div class="input-group">
+
+                    <label>
+                        Website / Service
+                    </label>
+
+                    <input
+                        type="text"
+                        id="website"
+                        placeholder="e.g. Google">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Account / Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="account"
+                        placeholder="e.g. username@gmail.com">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        Name / Word for Password
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customWord"
+                        placeholder="e.g. Deekshith">
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- GENERATED PASSWORD -->
+
+            <div class="generated-password">
+
+
+                <label>
+                    Generated Password
+                </label>
+
+
+                <div class="password-display">
+
+                    <input
+                        type="text"
+                        id="generatedPassword"
+                        placeholder="Your generated password will appear here"
+                        readonly>
+
+
+                    <button
+                        type="button"
+                        onclick="copyPassword()">
+
+                        📋
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- OPTIONS -->
+
+            <div class="generator-options">
+
+
+                <div class="length-control">
+
+                    <label>
+
+                        Password Length:
+
+                        <strong id="lengthValue">
+                            16
+                        </strong>
+
+                    </label>
+
+
+                    <input
+                        type="range"
+                        id="passwordLength"
+                        min="8"
+                        max="64"
+                        value="16">
+
+                </div>
+
+
+                <label class="check-option">
+
+                    <input
+                        type="checkbox"
+                        id="uppercase"
+                        checked>
+
+                    Uppercase
+
+                </label>
+
+
+                <label class="check-option">
+
+                    <input
+                        type="checkbox"
+                        id="lowercase"
+                        checked>
+
+                    Lowercase
+
+                </label>
+
+
+                <label class="check-option">
+
+                    <input
+                        type="checkbox"
+                        id="numbers"
+                        checked>
+
+                    Numbers
+
+                </label>
+
+
+                <label class="check-option">
+
+                    <input
+                        type="checkbox"
+                        id="symbols"
+                        checked>
+
+                    Symbols
+
+                </label>
+
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="generator-buttons">
+
+
+                <button
+                    type="button"
+                    class="generate-btn"
+                    onclick="generatePassword()">
+
+                    ⚡ Generate Password
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    onclick="savePassword()">
+
+                    🔐 Save Password
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SAVED PASSWORDS
+        ================================================== -->
+
+        <div class="vault-card">
+
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h2>
+                        🔑 My Saved Passwords
+                    </h2>
+
+                    <p>
+                        Passwords saved in your secure vault.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="refresh-btn"
+                    onclick="loadPasswords()">
+
+                    ↻ Refresh
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="password-list"
+                id="passwordList">
+
+                <div class="empty-state">
+
+                    🔒
+
+                    <p>
+                        No passwords saved yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     DISCREET ADMIN ACCESS
+===================================================== -->
+
+<button
+    type="button"
+    class="admin-access"
+    onclick="window.location.href='/admin'"
+    aria-label="Administrator"
+    title="Administrator">
+
+    ⚙
+
+</button>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+
+</body>
+
+</html>
